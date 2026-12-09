@@ -56,8 +56,8 @@ Each command was checked against a reference, and [verified](docs/verified.md) l
 - Only the first step is compared with the reference on a real model. Steps after the first are compared on a small test model alone.
 - At our desk, on Qwen2.5-0.5B-Instruct, in one run: the first step's prompts, decoded completions, rewards and advantages equal the reference's, and its loss and every adapter gradient stood within the bound `tunix lora` is held to. PEFT loaded the written adapter strictly.
 - A Linux archive built at our desk ran there, unpacked on its own with nothing else on `PATH`: `tunix --version`, a `Q4_K_M` quantize and a two-step `tunix lora` of SmolLM2-135M-Instruct, which took the compiled step and linked with the `ld.lld` in the archive.
-
-No macOS archive has been run yet; the checks on a Mac ran on builds made on that Mac.
+- On one Mac, a macOS archive built ahead of the first release was installed with the install script and ran with nothing else on `PATH`: `tunix --version`, a `Q4_K_M` quantize of SmolLM2-135M-Instruct that wrote the same file, byte for byte, as the Linux archive built with it, and a short `tunix lora` and a short `tunix grpo` on Qwen2.5-0.5B-Instruct, each of which trained on the GPU and wrote its adapter.
+- That Mac has Apple's developer tools installed; a Mac without them was not checked. No gradient was compared with a reference in the archive's runs: the other Mac checks above ran on builds made on that Mac.
 
 ## Docs, for humans and agents
 
