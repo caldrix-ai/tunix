@@ -1,0 +1,59 @@
+# Train with rewards
+
+`tunix grpo` trains a LoRA adapter from rewards instead of examples. For each prompt it samples a group of completions from the model, scores each against the prompt's answer, and moves the adapter toward the completions that scored above their group. The method is GRPO, as TRL's trainer implements it.
+
+```sh
+tunix grpo Qwen/Qwen2.5-0.5B-Instruct --data prompts.jsonl --reward number -o my-adapter
+caldrix run my-adapter
+```
+
+```text
+tunix grpo <model> --data <prompts.jsonl> --reward <kind>[,<kind>] -o <directory>
+    [--group 8] [--batch 4] [--max-new 256] [--temperature 1.0] [--beta 0]
+    [--rank 8] [--alpha 16] [--target q_proj,v_proj]
+    [--epochs 3 | --steps <n>] [--lr 1e-6] [--schedule linear|constant] [--warmup 0]
+    [--weight-decay 0] [--clip 1.0] [--seed 0] [--no-shuffle] [--from <adapter>]
+    [--threads <n>] [--portable]
+```
+
+## The model
+
+`<model>` is what [`tunix lora`](lora.md#the-model) takes: a Hugging Face repo or an alias, a Llama, Qwen2 or Qwen3 decoder.
+
+## The prompts
+
+`--data` names a JSONL file with one prompt per line and its answer, in one of two shapes, one shape per file:
+
+```json
+{"prompt": "What is 17 + 25? Answer with a number.", "answer": "42"}
+{"messages": [{"role": "user", "content": "What is 17 + 25?"}], "answer": "42"}
+```
+
+A `messages` prompt is rendered by the model's chat template with the reply's opening added.
+
+## Rewards
+
+`--reward` names how a completion is scored. Each kind gives 1 or 0, and several kinds, comma-separated, are summed:
+
+- `number`: the completion's last number equals the answer.
+- `exact`: the completion, trimmed, equals the answer.
+- `contains`: the answer appears in the completion.
+
+## Options
+
+- `--group`: completions sampled per prompt, at least 2. They are scored against each other.
+- `--batch`: prompts per step.
+- `--max-new`: the most tokens of a completion.
+- `--temperature`: the sampling temperature.
+- `--beta`: the weight of the pull back toward the starting model; `0` for none.
+- `--from`: an adapter directory to continue. It is also what `--beta` pulls back toward.
+
+The adapter's options (`--rank`, `--alpha`, `--target`), the optimizer's (`--epochs`, `--steps`, `--lr`, `--schedule`, `--warmup`, `--weight-decay`, `--clip`), `--seed`, `--no-shuffle` and `--threads` are [`tunix lora`'s](lora.md#options).
+
+## What is written
+
+As `tunix lora`: `-o` names a directory that must not exist, and tunix writes `adapter_config.json` and `adapter_model.safetensors` into it after reading the adapter back against its base.
+
+## The training step
+
+`tunix grpo` prints the same training step line as [`tunix lora`](lora.md#the-training-step). On a Mac it samples and trains on the GPU, and `--portable` is refused there by name.

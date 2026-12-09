@@ -1,0 +1,40 @@
+name: Bug report
+description: Something in tunix does not work as documented.
+labels: [bug]
+body:
+  - type: textarea
+    id: version
+    attributes:
+      label: tunix --version
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: platform
+    attributes:
+      label: Your platform
+      description: Linux with its glibc version, or macOS with its version and chip.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: The exact command you ran, with the model's name
+      description: Do not paste your training data; describe its shape instead.
+      render: sh
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened, with the full output
+      render: text
+    validations:
+      required: true
