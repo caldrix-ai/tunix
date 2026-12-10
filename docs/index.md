@@ -8,8 +8,6 @@ Install tunix with one line, as [install.md](install.md) describes:
 curl -fsSL https://caldrix.ai/install-tunix.sh | sh
 ```
 
-The first tunix release is not published yet.
-
 ## Start
 
 Quantize a model from Hugging Face into one file:

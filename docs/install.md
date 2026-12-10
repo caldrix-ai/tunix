@@ -6,8 +6,6 @@ One line installs tunix.
 curl -fsSL https://caldrix.ai/install-tunix.sh | sh
 ```
 
-The first tunix release is not published yet. Until it is, the installer prints the first refusal under [Refusals](#refusals) and installs nothing.
-
 tunix goes to `~/.local/bin`. To install somewhere else, pass `--prefix`:
 
 ```sh

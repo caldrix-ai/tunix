@@ -8,8 +8,6 @@ tunix is a command-line tool that makes models for [Caldrix](https://github.com/
 curl -fsSL https://caldrix.ai/install-tunix.sh | sh
 ```
 
-The first tunix release is not published yet.
-
 tunix ships for Linux x86_64 with glibc 2.38 or newer and for macOS 14.0 or newer on Apple silicon. See [install](docs/install.md).
 
 ## Start
