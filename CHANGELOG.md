@@ -4,6 +4,10 @@ Every tunix release, newest first. Each release's notes on GitHub are its sectio
 
 ## [Unreleased]
 
+### Fixed
+
+- On a Mac, `tunix grpo` no longer prints the diagnostic line starting `METALDIAG` before its first step.
+
 ## [0.1.0] - 2026-12-09
 
 The first release. tunix makes models for Caldrix on your own machine: it quantizes a model into a GGUF file,
