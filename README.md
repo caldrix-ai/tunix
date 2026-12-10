@@ -1,6 +1,6 @@
 # tunix
 
-tunix is a command-line tool that makes models for [Caldrix](https://github.com/caldrix-ai/caldrix) on your own machine. It quantizes a model into a GGUF file, trains a LoRA adapter from examples, and trains one from rewards. Nothing is sent anywhere: it downloads the model from Hugging Face and does the work locally.
+tunix is a command-line tool that makes models for [Caldrix](https://github.com/caldrix-ai/caldrix) on your own machine. It quantizes a model into a GGUF file, trains a LoRA adapter from examples, and trains one from rewards. Nothing is sent anywhere: it downloads the model from Hugging Face, and a dataset when you name one there, and does the work locally.
 
 ## Install
 
@@ -41,7 +41,7 @@ caldrix run my-adapter
 ## The three commands
 
 - [`tunix quantize`](docs/quantize.md) turns a Llama, Qwen2, Qwen3 or Qwen3.5 model into one GGUF file at the recipe you name, written to be the file llama.cpp's own converter and quantizer write.
-- [`tunix lora`](docs/lora.md) trains a LoRA adapter on your examples and writes it in the two files PEFT writes.
+- [`tunix lora`](docs/lora.md) trains a LoRA adapter on your examples (a JSONL file, a Parquet file, or a dataset on Hugging Face with `--data hf:<owner>/<name>`) and writes it in the two files PEFT writes.
 - [`tunix grpo`](docs/grpo.md) trains a LoRA adapter from rewards: it samples completions, scores them against each prompt's answer, and trains on the scores.
 
 ## What was verified

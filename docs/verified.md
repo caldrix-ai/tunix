@@ -34,6 +34,13 @@ The reference is TRL's GRPO trainer.
 - On one Mac, the first step on the GPU on the same model stood within the same bound of the reference's.
 - Not checked on a real model: another base, a `--beta` above zero, `--from`, and any step after the first.
 
+## Datasets
+
+The reference is Arrow's Parquet reader.
+
+- At our desk, `--data hf:<owner>/<name>` was checked on sixteen public datasets, each at one commit and one split: the first 200 rows tunix read equal the rows the reference reads, mapped to examples by a second implementation of the layouts [tunix lora](lora.md#the-examples) describes. The datasets: `mlabonne/guanaco-llama2-1k`, `mlabonne/FineTome-100k`, `HuggingFaceH4/ultrachat_200k`, `HuggingFaceH4/no_robots`, `HuggingFaceTB/smoltalk`, `yahma/alpaca-cleaned`, `databricks/databricks-dolly-15k`, `OpenAssistant/oasst1`, `Open-Orca/SlimOrca`, `teknium/OpenHermes-2.5`, `allenai/ai2_arc`, `Rowan/hellaswag`, `truthfulqa/truthful_qa`, `rajpurkar/squad`, `stanfordnlp/imdb` and `roneneldan/TinyStories`. Four of them (`allenai/ai2_arc`, `Rowan/hellaswag`, `truthfulqa/truthful_qa` and `rajpurkar/squad`) were read with `--columns`.
+- Not checked on a real dataset: rows after the first 200, a split of several files read past its first, a gated or private dataset, and a split converted only in part. The last three are checked on small test datasets served from the same machine; rows after the first 200 of a real dataset were not checked at all. No model was trained on a real dataset from Hugging Face.
+
 ## The release archives
 
 - A Linux archive built at our desk ran there, unpacked on its own with nothing else on `PATH`: `tunix --version`, a `Q4_K_M` quantize and a two-step `tunix lora` of SmolLM2-135M-Instruct, which took the compiled step and linked with the `ld.lld` in the archive.

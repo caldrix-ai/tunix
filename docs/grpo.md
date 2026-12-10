@@ -9,6 +9,7 @@ caldrix run my-adapter
 
 ```text
 tunix grpo <model> --data <prompts.jsonl> --reward <kind>[,<kind>] -o <directory>
+    [--columns <role>=<column>[,...]] [--limit <n>] [--subset <name>] [--split <name>]
     [--group 8] [--batch 4] [--max-new 256] [--temperature 1.0] [--beta 0]
     [--rank 8] [--alpha 16] [--target q_proj,v_proj]
     [--epochs 3 | --steps <n>] [--lr 1e-6] [--schedule linear|constant] [--warmup 0]
@@ -30,6 +31,8 @@ tunix grpo <model> --data <prompts.jsonl> --reward <kind>[,<kind>] -o <directory
 ```
 
 A `messages` prompt is rendered by the model's chat template with the reply's opening added.
+
+`--data` also takes a Parquet file or a dataset on Hugging Face (`--data hf:<owner>/<name>`), read as [`tunix lora`](lora.md#the-examples) reads them, with `--limit`, `--subset` and `--split`. The layouts are the two with an answer: `prompt` or `question` with `answer`, or `messages` (a list of `role` and `content`) with `answer`; the answer is text or a whole number. A dataset whose columns have other names needs `--columns prompt=<column>,answer=<column>` (with `system=<column>` if wanted) or `--columns messages=<column>,answer=<column>`.
 
 ## Rewards
 

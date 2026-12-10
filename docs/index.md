@@ -1,6 +1,6 @@
 # tunix quickstart
 
-tunix is a command-line tool that makes models for Caldrix on your own machine. It quantizes a model into a GGUF file, trains a LoRA adapter from examples, and trains one from rewards. Nothing is sent anywhere: it downloads the model from Hugging Face and does the work locally.
+tunix is a command-line tool that makes models for Caldrix on your own machine. It quantizes a model into a GGUF file, trains a LoRA adapter from examples, and trains one from rewards. Nothing is sent anywhere: it downloads the model from Hugging Face, and a dataset when you name one there, and does the work locally.
 
 Install tunix with one line, as [install.md](install.md) describes:
 
