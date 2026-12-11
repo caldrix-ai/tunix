@@ -47,7 +47,7 @@ A file whose name ends `.parquet` is read as a table. tunix looks for one layout
 
 The other columns are not read. If the columns fit no layout, or more than one, tunix stops and lists what it found; `--columns` then names the columns to read: `text=<column>`, `messages=<column>`, or `prompt=<column>,response=<column>` with `input=<column>` and `system=<column>` if wanted.
 
-tunix prints the layout and the columns it read. No row is skipped: an empty value in a column it reads, or a speaker it does not know, is refused with the row's number. `--limit <n>` reads only the first `n` rows. tunix reads the Parquet files of the datasets [What was verified](verified.md#datasets) lists; a file that uses a part of the format it does not read is refused by name.
+tunix prints the layout and the columns it read. No row is skipped: an empty value in a column it reads, or a speaker it does not know, is refused with the row's number. `--limit <n>` reads only the first `n` rows. tunix reads a Parquet file whose pages are not compressed or are compressed with Snappy, Zstandard or gzip, in either page version and in the plain, dictionary, run-length and delta encodings. A file that uses another part of the format (Brotli, LZ4 or LZO compression, the byte-stream-split encoding, encryption) is refused by name. [What was verified](verified.md#datasets) says what each of these was checked on.
 
 ### A dataset on Hugging Face
 

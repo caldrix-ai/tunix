@@ -32,7 +32,7 @@ tunix grpo <model> --data <prompts.jsonl> --reward <kind>[,<kind>] -o <directory
 
 A `messages` prompt is rendered by the model's chat template with the reply's opening added.
 
-`--data` also takes a Parquet file or a dataset on Hugging Face (`--data hf:<owner>/<name>`), read as [`tunix lora`](lora.md#the-examples) reads them, with `--limit`, `--subset` and `--split`. The layouts are the two with an answer: `prompt` or `question` with `answer`, or `messages` (a list of `role` and `content`) with `answer`; the answer is text or a whole number. A dataset whose columns have other names needs `--columns prompt=<column>,answer=<column>` (with `system=<column>` if wanted) or `--columns messages=<column>,answer=<column>`.
+`--data` also takes a Parquet file or a dataset on Hugging Face (`--data hf:<owner>/<name>`), read as [`tunix lora`](lora.md#the-examples) reads them, with `--limit`, `--subset` and `--split`. The layouts are the two with an answer: `prompt` or `question` with `answer`, or `messages` (a list of `role` and `content`) with `answer`; the answer is text or a number. A whole number is written in decimal. A number with a fraction is written with the fewest digits that read back to the same number and always with a decimal point (`4.0`, `0.1`); one that is very large or very small is written with an exponent (`1e+16`, `1e-05`), which the `number` reward does not read, so that row is refused. A value that is no number (NaN or an infinity) is refused with the row's number. A dataset whose columns have other names needs `--columns prompt=<column>,answer=<column>` (with `system=<column>` if wanted) or `--columns messages=<column>,answer=<column>`.
 
 ## Rewards
 
